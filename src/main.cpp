@@ -18,8 +18,25 @@ int main(void)
 {
     
     InitWindow(screenWidth, screenHeight, "Platformer Game");
+
+    int debugCode[3] = {0, // original start
+                        1, // level 2 start
+                        2  // level 3 start
+    };
+    
+    // debug game control
+    // 0: original game start
+    // 1: level 2 start
+    // 2: level 3 start
+    int debugCodeIndex = 2;
+    
     GameState currentState = INTRO;
-    //GameState currentState = LVL1;
+    if(debugCodeIndex == 0){
+    currentState = INTRO;
+    }
+    else{
+    currentState = LVL1;
+    }
 
     float alpha = 1.0f;
 
@@ -32,15 +49,15 @@ int main(void)
     // music
     InitAudioDevice();
     Music songs[9];
-    songs[0] = LoadMusicStream("sound/dragon.mp3");
-    songs[1] = LoadMusicStream("sound/wordChew.mp3");
-    songs[3] = LoadMusicStream("sound/soul.mp3");
+    songs[5] = LoadMusicStream("sound/dragon.mp3");
+    songs[3] = LoadMusicStream("sound/wordChew.mp3");
+    songs[2] = LoadMusicStream("sound/soul.mp3");
     songs[4] = LoadMusicStream("sound/dance.mp3");
-    songs[5] = LoadMusicStream("sound/NASA.mp3");
-    songs[2] = LoadMusicStream("sound/beats.mp3");
+    songs[1] = LoadMusicStream("sound/NASA.mp3");
+    songs[8] = LoadMusicStream("sound/beats.mp3");
     songs[6] = LoadMusicStream("sound/pop.mp3");
-    songs[7] = LoadMusicStream("sound/vista.mp3");
-    songs[8] = LoadMusicStream("sound/Vampire.mp3");
+    songs[7] = LoadMusicStream("sound/vista.mp3");    
+    songs[0] = LoadMusicStream("sound/Vampire.mp3");
 
     std::string songNam[9] = {
         "Eye of the Dragon",
@@ -77,11 +94,18 @@ int main(void)
     Player player;
     player.setOutBox({0,0,20,20});
     player.setInBox({0,0,10,10});
+    if(debugCodeIndex == 0){
     // original start
-    player.setPosition({20, levelHeight-20});
-    // level 2 start
-    //player.setPosition({levelWidth/2, levelHeight-700});
-
+     player.setPosition({20, levelHeight-20});
+    }
+    else if(debugCodeIndex == 1){
+     // level 2 start
+    player.setPosition({levelWidth/2, levelHeight-700});
+    }
+    else if(debugCodeIndex == 2){
+    // level 3 start
+    player.setPosition({levelWidth/2, levelHeight-1300});
+    }
     //set boundaries
     //base
     Platform platformBase;
@@ -306,7 +330,7 @@ int main(void)
     
     
     // FAKE PLATFORMS BEHIND PLAYER
-    int NUM_FAKE_PLATFORMS_BACK = 13;
+    int NUM_FAKE_PLATFORMS_BACK = 17;
     FakePlatform fakePlatformsBack[NUM_FAKE_PLATFORMS_BACK];
     
     // LEVEL 1
@@ -366,6 +390,22 @@ int main(void)
     fakePlatformsBack[12].setShape(CIRCLE);
     fakePlatformsBack[12].setPosition({levelWidth/2-200, levelHeight-1100});
     fakePlatformsBack[12].setSize(75, 210);
+
+    fakePlatformsBack[13].setShape(RECTANGLE);
+    fakePlatformsBack[13].setPosition({200, levelHeight-1400});
+    fakePlatformsBack[13].setSize(200, 150);
+
+    fakePlatformsBack[14].setShape(TRIANGLE);
+    fakePlatformsBack[14].setPosition({150, levelHeight-1400});
+    fakePlatformsBack[14].setSize(300, 210);
+
+    fakePlatformsBack[15].setShape(CIRCLE);
+    fakePlatformsBack[15].setPosition({150, levelHeight-1600});
+    fakePlatformsBack[15].setSize(100, 50);
+
+    fakePlatformsBack[16].setShape(RECTANGLE);
+    fakePlatformsBack[16].setPosition({340, levelHeight-1575});
+    fakePlatformsBack[16].setSize(30, 200);
 
 
 
@@ -557,7 +597,7 @@ int main(void)
                 }
             
                 // in game height statistic 
-                player.setCurrentHeight(levelHeight - player.getPosition().y);
+                player.setCurrentHeight((levelHeight - player.getPosition().y)-40);
                 
                 if(player.getCurrentHeight() > player.getTopHeight()){
                     player.setTopHeight(player.getCurrentHeight());
@@ -610,8 +650,7 @@ int main(void)
                     }
                     DrawText("LEVEL 1", 25, levelHeight-63, 50, BLACK);
                     DrawText("Can you get to the top?", 25, levelHeight-90, 15, BLACK);
-                    DrawText("LEVEL 2", 670, levelHeight-680, 30, BLACK);
-                    DrawText("LEVEL 3", levelWidth/2, levelHeight-1280, 30, BLACK);
+                    
 
                     // PLAYER RENDER
                     DrawRectangleRec(player.getOutBox(), MAGENTA);
@@ -638,18 +677,36 @@ int main(void)
 
 
                     // RENDER UI TEXT
-                    DrawText("Press O to enter EASY MODE", camera.target.x-700, camera.target.y+250, 20, GRAY);
-                    DrawText("Press P to Mute/Unmute | Press TAB to change song | A/D is move | SHIFT is Jump/Boot | C changes camera | Arrow Keys control camera", camera.target.x-700, camera.target.y+350, 20, GRAY);
-                    
+
+                    if(colorIndex == 0){
+                    DrawText("Press O to enter EASY MODE", camera.target.x-700, camera.target.y+250, 20, DARKPURPLE);
+                    DrawText("Press P to Mute/Unmute | Press TAB to change song | A/D is move | SHIFT is Jump/Boot | C changes camera | Arrow Keys control camera", camera.target.x-700, camera.target.y+350, 20, DARKPURPLE);   
                     DrawText(
                         TextFormat("Current Height: %.2f", player.getCurrentHeight()),
-                        camera.target.x+300, camera.target.y+300, 30, GRAY
+                        camera.target.x+300, camera.target.y+300, 30, DARKPURPLE
                     );
 
                     DrawText(
                         TextFormat("Top Height: %.2f", player.getTopHeight()),
-                        camera.target.x+300, camera.target.y+200, 30, GRAY
+                        camera.target.x+300, camera.target.y+200, 30, DARKPURPLE
                     );
+                
+                }
+                    else{
+                    DrawText("Press O to enter EASY MODE", camera.target.x-700, camera.target.y+250, 20, WHITE);
+                    DrawText("Press P to Mute/Unmute | Press TAB to change song | A/D is move | SHIFT is Jump/Boot | C changes camera | Arrow Keys control camera", camera.target.x-700, camera.target.y+350, 20, WHITE);
+                    DrawText(
+                        TextFormat("Current Height: %.2f", player.getCurrentHeight()),
+                        camera.target.x+300, camera.target.y+300, 30, WHITE
+                    );
+                    DrawText(
+                        TextFormat("Top Height: %.2f", player.getTopHeight()),
+                        camera.target.x+300, camera.target.y+200, 30, WHITE
+                    );
+                
+                }
+
+                    
 
                     /*
                     DrawText(
@@ -657,7 +714,8 @@ int main(void)
                         camera.target.x+300, camera.target.y+100, 30, GRAY
                     );
                     */
-
+                    DrawText("LEVEL 2", 670, levelHeight-680, 30, BLACK);
+                    DrawText("LEVEL 3", levelWidth/2, levelHeight-1280, 30, BLACK);
                     EndMode2D();                    
                     break;
 
