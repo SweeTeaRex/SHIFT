@@ -40,6 +40,9 @@ int main(void)
 
     float alpha = 1.0f;
 
+    double gameTime = 0.0;
+    double previousTime = 0.0;
+
     // main screen image
 
     Image mainScreenImage = LoadImage("images/shift.png");
@@ -218,7 +221,7 @@ int main(void)
     
     
     // FAKE PLATFORMS IN FRONT
-    int NUM_FAKE_PLATFORMS_FRONT = 50;
+    int NUM_FAKE_PLATFORMS_FRONT = 70;
     FakePlatform fakePlatformsFront[NUM_FAKE_PLATFORMS_FRONT];
     // LEVEL 1
     
@@ -394,6 +397,90 @@ int main(void)
     fakePlatformsFront[41].setPosition({levelWidth-450, levelHeight-1300});
     fakePlatformsFront[41].setSize(100, 2);
 
+    fakePlatformsFront[42].setShape(RECTANGLE);
+    fakePlatformsFront[42].setPosition({levelWidth-150, levelHeight-1350});
+    fakePlatformsFront[42].setSize(100, 2);
+
+    fakePlatformsFront[43].setShape(RECTANGLE);
+    fakePlatformsFront[43].setPosition({levelWidth-150, levelHeight-1350});
+    fakePlatformsFront[43].setSize(100, 2);
+
+    fakePlatformsFront[44].setShape(TRIANGLE);
+    fakePlatformsFront[44].setPosition({levelWidth-250, levelHeight-1920});
+    fakePlatformsFront[44].setSize(100, 100);
+
+    fakePlatformsFront[45].setShape(TRIANGLE);
+    fakePlatformsFront[45].setPosition({levelWidth-250, levelHeight-2020});
+    fakePlatformsFront[45].setSize(100, 100);
+
+    fakePlatformsFront[46].setShape(RECTANGLE);
+    fakePlatformsFront[46].setPosition({levelWidth-350, levelHeight-1400});
+    fakePlatformsFront[46].setSize(100, 2);
+
+    fakePlatformsFront[47].setShape(RECTANGLE);
+    fakePlatformsFront[47].setPosition({levelWidth-350, levelHeight-1450});
+    fakePlatformsFront[47].setSize(100, 2);
+
+    fakePlatformsFront[48].setShape(RECTANGLE);
+    fakePlatformsFront[48].setPosition({levelWidth-450, levelHeight-1500});
+    fakePlatformsFront[48].setSize(100, 2);
+
+    fakePlatformsFront[49].setShape(RECTANGLE);
+    fakePlatformsFront[49].setPosition({levelWidth-350, levelHeight-1550});
+    fakePlatformsFront[49].setSize(300, 2);
+
+    fakePlatformsFront[50].setShape(RECTANGLE);
+    fakePlatformsFront[50].setPosition({levelWidth/2-50, levelHeight-1600});
+    fakePlatformsFront[50].setSize(300, 2);
+
+    fakePlatformsFront[51].setShape(RECTANGLE);
+    fakePlatformsFront[51].setPosition({levelWidth/2-50, levelHeight-1600});
+    fakePlatformsFront[51].setSize(50, 50);
+
+    fakePlatformsFront[52].setShape(RECTANGLE);
+    fakePlatformsFront[52].setPosition({levelWidth/2-50, levelHeight-1575});
+    fakePlatformsFront[52].setSize(300, 2);
+
+    fakePlatformsFront[53].setShape(RECTANGLE);
+    fakePlatformsFront[53].setPosition({levelWidth/2-50, levelHeight-1650});
+    fakePlatformsFront[53].setSize(500, 2);
+
+    fakePlatformsFront[54].setShape(RECTANGLE);
+    fakePlatformsFront[54].setPosition({levelWidth/2-50, levelHeight-1700});
+    fakePlatformsFront[54].setSize(500, 2);
+
+    fakePlatformsFront[55].setShape(CIRCLE);
+    fakePlatformsFront[55].setPosition({levelWidth/2-50, levelHeight-1700});
+    fakePlatformsFront[55].setSize(50, 2);
+
+    fakePlatformsFront[56].setShape(RECTANGLE);
+    fakePlatformsFront[56].setPosition({0, levelHeight-1720});
+    fakePlatformsFront[56].setSize(levelWidth, 2);
+
+    fakePlatformsFront[57].setShape(RECTANGLE);
+    fakePlatformsFront[57].setPosition({20, levelHeight-1750});
+    fakePlatformsFront[57].setSize(200, 2);
+
+    fakePlatformsFront[58].setShape(RECTANGLE);
+    fakePlatformsFront[58].setPosition({levelWidth-200, levelHeight-1750});
+    fakePlatformsFront[58].setSize(200, 2);
+
+    fakePlatformsFront[59].setShape(RECTANGLE);
+    fakePlatformsFront[59].setPosition({levelWidth-186, levelHeight-1750});
+    fakePlatformsFront[59].setSize(2, 1500);
+
+    fakePlatformsFront[60].setShape(RECTANGLE);
+    fakePlatformsFront[60].setPosition({levelWidth-186, levelHeight-1800});
+    fakePlatformsFront[60].setSize(100, 2);
+
+    fakePlatformsFront[61].setShape(RECTANGLE);
+    fakePlatformsFront[61].setPosition({186, levelHeight-1800});
+    fakePlatformsFront[61].setSize(100, 2);
+    
+    
+
+    
+
 
 
 
@@ -554,15 +641,23 @@ int main(void)
                 ResumeMusicStream(songs[currentSong]);
             }
         }
-
-
+        gameTime = GetTime();
+        if(gameTime - previousTime >= 0.5){
+            colorIndex++;
+            if(colorIndex>=5){
+                colorIndex=0;
+            }
+            previousTime = gameTime;
+        }
         // global color change on shift press
+        /*
         if(IsKeyPressed(KEY_LEFT_SHIFT)){
             colorIndex++;
             if(colorIndex>= 5){
                 colorIndex=0;
             }
         }
+        */
         // update camera
         camera.target = player.getPosition();
 ///////////////////////////////////////////////////////////////////////////////////////////////////////        
