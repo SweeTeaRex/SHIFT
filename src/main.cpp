@@ -28,7 +28,7 @@ int main(void)
     // 0: original game start
     // 1: level 2 start
     // 2: level 3 start
-    int debugCodeIndex = 2;
+    int debugCodeIndex = 0;
     
     GameState currentState = INTRO;
     if(debugCodeIndex == 0){
@@ -120,7 +120,7 @@ int main(void)
     
     
     //REAL PLATFORMS LANDING
-    int REAL_PLATFORM_COUNT = 24;
+    int REAL_PLATFORM_COUNT = 41;
     Platform realPlatformArr[REAL_PLATFORM_COUNT];
     int platformColorIndex = 0;
     
@@ -174,16 +174,54 @@ int main(void)
     //platform 23 1200
     realPlatformArr[22].setWall({levelWidth-155, levelHeight-1200, 10, 10});
     //platform 24 1250
-    realPlatformArr[23].setWall({100, levelHeight-1250, levelWidth-200, 2});
+    realPlatformArr[23].setWall({100, levelHeight-1250, levelWidth-100, 2});
+
+    // LEVEL3
+    //platform 25 1350
+    realPlatformArr[24].setWall({levelWidth/2-200, levelHeight-1350, 50, 100});
+    //platform 26 1400
+    realPlatformArr[25].setWall({50, levelHeight-1400, 50, 2});
+    //platform 27 1450
+    realPlatformArr[26].setWall({levelWidth-400, levelHeight-1450, 50, 2});
+    //platform 28 1500
+    realPlatformArr[27].setWall({levelWidth/2-400, levelHeight-1500, 20, 2});
+    //platform 29 1550
+    realPlatformArr[28].setWall({levelWidth-20, levelHeight-1550, 20, 2});
+    
+    //platform 30 1600
+    realPlatformArr[29].setWall({50, levelHeight-1600, 200, 2});
+    //platform 31 1650
+    realPlatformArr[30].setWall({20, levelHeight-1650, 20, 2});
+    //platform 32 1700
+    realPlatformArr[31].setWall({200, levelHeight-1700, 20, 2});
+    //platform 33 1750
+    realPlatformArr[32].setWall({500, levelHeight-1750, 20, 2});
+    //platform 34 1800
+    realPlatformArr[33].setWall({levelWidth-20, levelHeight-1800, 20, 2});
+    //platform 35 1850
+    realPlatformArr[34].setWall({levelWidth-200, levelHeight-1850, 20, 2});
+    //platform 36 1900
+    realPlatformArr[35].setWall({20, levelHeight-1900, 20, 2});
+    //platform 35 1950
+    realPlatformArr[36].setWall({levelWidth/2-20, levelHeight-1950, 20, 2});
+    //platform 36 2000
+    realPlatformArr[37].setWall({levelWidth-20, levelHeight-2000, 20, 2});
+    //platform 37 2050
+    realPlatformArr[38].setWall({20, levelHeight-2050, 20, 2});
+    //platform 38 2100
+    realPlatformArr[39].setWall({levelWidth/20, levelHeight-2100, 20, 2});
+    //platform 39 2100
+    realPlatformArr[40].setWall({0, levelHeight-2150, levelWidth-100, 2});
 
     
     
     
     
     // FAKE PLATFORMS IN FRONT
-    int NUM_FAKE_PLATFORMS_FRONT = 35;
+    int NUM_FAKE_PLATFORMS_FRONT = 50;
     FakePlatform fakePlatformsFront[NUM_FAKE_PLATFORMS_FRONT];
     // LEVEL 1
+    
     fakePlatformsFront[0].setShape(RECTANGLE);
     fakePlatformsFront[0].setPosition({levelWidth/2-200, levelHeight-1000});
     fakePlatformsFront[0].setSize(5,1000);
@@ -326,11 +364,42 @@ int main(void)
     fakePlatformsFront[34].setPosition({levelWidth/2-200, levelHeight-1090});
     fakePlatformsFront[34].setSize(300, 1);
 
+    // level 3
+    
+    fakePlatformsFront[35].setShape(RECTANGLE);
+    fakePlatformsFront[35].setPosition({levelWidth/2-200, levelHeight-2250});
+    fakePlatformsFront[35].setSize(5, 1000);
+
+    fakePlatformsFront[36].setShape(RECTANGLE);
+    fakePlatformsFront[36].setPosition({levelWidth/2-50, levelHeight-2250});
+    fakePlatformsFront[36].setSize(5, 1000);
+
+    fakePlatformsFront[37].setShape(RECTANGLE);
+    fakePlatformsFront[37].setPosition({50, levelHeight-2250});
+    fakePlatformsFront[37].setSize(1, 1000);
+
+    fakePlatformsFront[38].setShape(RECTANGLE);
+    fakePlatformsFront[38].setPosition({levelWidth-50, levelHeight-2250});
+    fakePlatformsFront[38].setSize(20, 1000);
+
+    fakePlatformsFront[39].setShape(RECTANGLE);
+    fakePlatformsFront[39].setPosition({50, levelHeight-1300});
+    fakePlatformsFront[39].setSize(100, 10);
+
+    fakePlatformsFront[40].setShape(RECTANGLE);
+    fakePlatformsFront[40].setPosition({levelWidth-150, levelHeight-1300});
+    fakePlatformsFront[40].setSize(100, 50);
+
+    fakePlatformsFront[41].setShape(RECTANGLE);
+    fakePlatformsFront[41].setPosition({levelWidth-450, levelHeight-1300});
+    fakePlatformsFront[41].setSize(100, 2);
+
+
+
 
     
-    
     // FAKE PLATFORMS BEHIND PLAYER
-    int NUM_FAKE_PLATFORMS_BACK = 17;
+    int NUM_FAKE_PLATFORMS_BACK = 20;
     FakePlatform fakePlatformsBack[NUM_FAKE_PLATFORMS_BACK];
     
     // LEVEL 1
@@ -406,6 +475,20 @@ int main(void)
     fakePlatformsBack[16].setShape(RECTANGLE);
     fakePlatformsBack[16].setPosition({340, levelHeight-1575});
     fakePlatformsBack[16].setSize(30, 200);
+
+    fakePlatformsBack[17].setShape(TRIANGLE);
+    fakePlatformsBack[17].setPosition({levelWidth-200, levelHeight-1250});
+    fakePlatformsBack[17].setSize(30, 100);
+
+    fakePlatformsBack[18].setShape(TRIANGLE);
+    fakePlatformsBack[18].setPosition({levelWidth-200, levelHeight-1349});
+    fakePlatformsBack[18].setSize(30, 100);
+
+    fakePlatformsBack[19].setShape(TRIANGLE);
+    fakePlatformsBack[19].setPosition({levelWidth-200, levelHeight-1449});
+    fakePlatformsBack[19].setSize(30, 100);
+
+    
 
 
 
@@ -716,11 +799,13 @@ int main(void)
                     */
                     DrawText("LEVEL 2", 670, levelHeight-680, 30, BLACK);
                     DrawText("LEVEL 3", levelWidth/2, levelHeight-1280, 30, BLACK);
+                    DrawText("LEVEL 4", 100, levelHeight-2180, 30, BLACK);
+                    
                     EndMode2D();                    
                     break;
 
 
-
+            
 
 
             }

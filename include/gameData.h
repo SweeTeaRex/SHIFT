@@ -7,7 +7,7 @@ const int screenHeight {800};
 // levelSize
 
 const int levelWidth {870};
-const int levelHeight {2000};
+const int levelHeight {3000};
 
 //Speed
 const float PLAYER_SPEED1 = 300;
